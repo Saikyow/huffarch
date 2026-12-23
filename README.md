@@ -15,7 +15,7 @@ huffarch/
 └── src/
     ├── main.rs      # CLI-интерфейс (pack, unpack, list)
     ├── huffman.rs   # Алгоритм Хаффмана (частоты, дерево, BitWriter/BitReader, тесты)
-    ├── format.rs    # Бинарный формат архива HUFFARCH v1
+    ├── format.rs    # Бинарный формат архива HUFFARCH
     └── archive.rs   # Рекурсивный обход папок, упаковка, распаковка, просмотр
 ```
 
@@ -46,7 +46,7 @@ cargo run -- list backup.hfa
 cargo run -- unpack backup.hfa ./restored
 ```
 
-## Спецификация формата `.hfa` (HUFFARCH v1)
+## Спецификация формата `.hfa`
 
 Все многобайтовые числа записываются в порядке **little-endian**.
 
@@ -54,7 +54,7 @@ cargo run -- unpack backup.hfa ./restored
 | Поле | Размер | Описание |
 |---|---|---|
 | `MAGIC` | 8 байт | Сигнатура `HUFFARCH` |
-| `VERSION` | 1 байт | Версия формата (`1`) |
+| `VERSION` | 1 байт | Служебный байт для проверки формата |
 | `ENTRY_COUNT` | 4 байта (`u32`) | Количество записей (папок и файлов) |
 
 ### Запись (повторяется `ENTRY_COUNT` раз)
